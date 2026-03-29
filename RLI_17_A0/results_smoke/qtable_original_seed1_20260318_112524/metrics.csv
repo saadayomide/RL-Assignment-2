@@ -1,0 +1,5 @@
+episode,seed,agent,env_variant,reward,steps,success,crash,max_checkpoint,eval,epsilon,learning_rate,mean_reward,success_rate,crash_rate,mean_steps_success,best_completion_steps,first_success_episode,loss
+0,1,qtable,original,-9926.0,16,0,1,0,0,1.0,0.5,,,,,,,
+0,1,qtable,original,,,,,,1,,,-9188.5,0.0,1.0,0.0,,,
+1,1,qtable,original,-9669.0,36,0,1,0,0,0.050000000000000044,0.04999999999999999,,,,,,,
+1,1,qtable,original,,,,,,1,,,-9188.5,0.0,1.0,0.0,,,

@@ -1,0 +1,3 @@
+episode,reward,steps,success,crash,max_checkpoint
+0,-8688.666836337768,90,False,True,1
+1,-8688.666836337768,90,False,True,1

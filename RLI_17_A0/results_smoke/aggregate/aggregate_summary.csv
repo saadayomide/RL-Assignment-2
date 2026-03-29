@@ -1,0 +1,4 @@
+agent,env_variant,seeds,mean_success_rate,std_success_rate,mean_reward,std_reward,mean_auc,mean_first_success
+dqn,shaped,1,0.0,,-8688.666836337768,,-9328.86328125,
+qtable,original,1,0.0,,-9188.5,,-9797.5,
+qtable,shaped,1,0.0,,-8749.795918623826,,-8969.431640625,

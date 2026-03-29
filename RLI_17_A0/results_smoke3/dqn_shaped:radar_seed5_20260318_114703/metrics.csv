@@ -1,0 +1,5 @@
+episode,seed,agent,env_variant,reward,steps,success,crash,max_checkpoint,eval,epsilon,learning_rate,mean_reward,success_rate,crash_rate,mean_steps_success,best_completion_steps,first_success_episode,loss
+0,5,dqn,shaped:radar,-9880.428951252485,12,0,1,0,0,1.0,0.0005,,,,,,,
+0,5,dqn,shaped:radar,,,,,,1,,,-8749.795918623826,0.0,1.0,0.0,,,
+1,5,dqn,shaped:radar,-8749.795918623826,84,0,1,1,0,0.050000000000000044,0.0005,,,,,,,
+1,5,dqn,shaped:radar,,,,,,1,,,-8749.795918623826,0.0,1.0,0.0,,,

@@ -1,0 +1,4 @@
+agent,env_variant,seed,episodes,first_success_episode,training_reward_auc,final_training_reward,best_eval_success_rate,best_eval_mean_reward,best_eval_crash_rate,best_eval_mean_steps_success,best_eval_best_completion_steps
+qtable,original,1,2,,-9797.5,-9669.0,0.0,-9188.5,1.0,0.0,
+dqn,shaped,3,2,,-9328.86328125,-8686.204968553624,0.0,-8688.666836337768,1.0,0.0,
+qtable,shaped,2,2,,-8969.431640625,-8734.295877849094,0.0,-8749.795918623826,1.0,0.0,
