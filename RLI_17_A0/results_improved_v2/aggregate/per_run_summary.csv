@@ -1,0 +1,6 @@
+agent,env_variant,seed,episodes,first_success_episode,training_reward_auc,final_training_reward,best_eval_success_rate,best_eval_mean_reward,best_eval_crash_rate,best_eval_mean_steps_success,best_eval_best_completion_steps
+dqn,improved:full,0,300,,-2720661.5,-8080.411626904866,0.0,-7998.454165041095,1.0,0.0,
+dqn,improved:full,1,300,,-2735228.5,-8714.775307044809,0.0,-8386.54464976655,1.0,0.0,
+dqn,improved:full,3,300,,-2726024.0,-9163.82789532628,0.0,-7671.732110574264,1.0,0.0,
+dqn,improved:full,2,300,,-2706268.75,-7506.061348409197,0.0,-7475.6480243225205,1.0,0.0,
+dqn,improved:full,4,300,,-2683992.75,-7656.983067655292,0.0,-8163.3230546063305,1.0,0.0,

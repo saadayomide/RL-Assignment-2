@@ -36,6 +36,17 @@ class SmokeTests(unittest.TestCase):
         self.assertIn("heading_error", info)
         env.close()
 
+    def test_improved_env_step(self):
+        env = build_env("improved", render=False)
+        observation, info = env.reset(seed=123)
+        self.assertEqual(observation.shape[0], 11)
+        self.assertEqual(info["action_count"], 4)
+        next_observation, reward, terminated, truncated, info = env.step(3)
+        self.assertEqual(next_observation.shape[0], 11)
+        self.assertIn("continuous_radars", info)
+        self.assertIn("track_risk", info)
+        env.close()
+
     def test_qtable_save_load(self):
         agent = QTableAgent(QTableConfig(env_variant="original", action_size=3))
         observation = [0, 1, 2, 3, 4]
@@ -55,6 +66,22 @@ class SmokeTests(unittest.TestCase):
         agent.remember(observation, 0, 1.0, observation, False)
         agent.remember(observation, 1, 0.5, observation, True)
         self.assertIsNotNone(agent.learn())
+
+    def test_improved_dqn_forward(self):
+        agent = DQNAgent(
+            DQNConfig(
+                observation_size=11,
+                action_size=4,
+                warmup_steps=2,
+                batch_size=2,
+                replay_capacity=10,
+                double_dqn=True,
+                dueling=True,
+            )
+        )
+        observation = [0.0] * 11
+        action = agent.act(observation, epsilon=0.0)
+        self.assertIn(action, [0, 1, 2, 3])
 
     def test_evaluation_runs(self):
         agent = QTableAgent(QTableConfig(env_variant="original", action_size=3))

@@ -11,7 +11,7 @@ from experiment_utils import ensure_headless_mode, evaluate_agent, str2bool, wri
 def parse_args():
     parser = argparse.ArgumentParser(description="Evaluate trained Pyrace agents.")
     parser.add_argument("--agent", choices=["qtable", "dqn"], required=True)
-    parser.add_argument("--env", choices=["original", "shaped"], required=True)
+    parser.add_argument("--env", choices=["original", "shaped", "improved"], required=True)
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--episodes", type=int, required=True)
     parser.add_argument("--seed", type=int, required=True)

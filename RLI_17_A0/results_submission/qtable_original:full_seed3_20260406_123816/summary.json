@@ -1,0 +1,21 @@
+{
+  "agent": "qtable",
+  "env_variant": "original:full",
+  "seed": 3,
+  "episodes": 300,
+  "eval_every": 50,
+  "eval_episodes": 10,
+  "first_success_episode": null,
+  "training_reward_auc": -2863987.75,
+  "final_training_reward": -8661.0,
+  "best_eval": {
+    "episodes": 10,
+    "mean_reward": -9159.0,
+    "success_rate": 0.0,
+    "crash_rate": 1.0,
+    "mean_steps_success": 0.0,
+    "best_completion_steps": null,
+    "first_success_episode": null
+  },
+  "experiment_dir": "results_submission/qtable_original:full_seed3_20260406_123816"
+}

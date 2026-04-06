@@ -24,7 +24,7 @@ from experiment_utils import (
 def parse_args():
     parser = argparse.ArgumentParser(description="Train RL agents on the Pyrace assignment.")
     parser.add_argument("--agent", choices=["qtable", "dqn"], required=True)
-    parser.add_argument("--env", choices=["original", "shaped"], required=True)
+    parser.add_argument("--env", choices=["original", "shaped", "improved"], required=True)
     parser.add_argument("--episodes", type=int, required=True)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--render", type=str2bool, default=False)
@@ -44,11 +44,27 @@ def build_agent(agent_name, env_variant, observation_space, action_space, obs_mo
     if agent_name == "qtable":
         return QTableAgent(QTableConfig(env_variant=env_variant, action_size=action_space.n))
     if agent_name == "dqn":
-        return DQNAgent(
-            DQNConfig(
+        if env_variant == "improved":
+            config = DQNConfig(
+                observation_size=observation_size,
+                action_size=action_space.n,
+                hidden_sizes=(128, 128),
+                learning_rate=5e-4,
+                batch_size=64,
+                replay_capacity=100_000,
+                warmup_steps=1_500,
+                target_sync_steps=1_500,
+                gradient_clip=10.0,
+                double_dqn=True,
+                dueling=True,
+            )
+        else:
+            config = DQNConfig(
                 observation_size=observation_size,
                 action_size=action_space.n,
             )
+        return DQNAgent(
+            config
         )
     raise ValueError(f"Unsupported agent: {agent_name}")
 
@@ -92,7 +108,8 @@ def main():
             learning_rate = agent.learning_rate_at(episode, args.episodes)
         else:
             progress = episode / float(max(args.episodes - 1, 1))
-            epsilon = 1.0 + progress * (0.05 - 1.0)
+            epsilon_end = 0.05
+            epsilon = 1.0 + progress * (epsilon_end - 1.0)
             learning_rate = agent.config.learning_rate
 
         while not done:
@@ -104,7 +121,8 @@ def main():
             if args.agent == "qtable":
                 agent.learn(observation, action, reward, next_observation, done, learning_rate)
             else:
-                clipped_reward = float(np.clip(reward, -args.reward_clip, args.reward_clip))
+                reward_clip = 150.0 if args.env == "improved" and args.reward_clip == 100.0 else args.reward_clip
+                clipped_reward = float(np.clip(reward, -reward_clip, reward_clip))
                 agent.remember(observation, action, clipped_reward, next_observation, done)
                 loss = agent.learn()
                 if loss is not None:

@@ -1,0 +1,21 @@
+{
+  "agent": "qtable",
+  "env_variant": "shaped:full",
+  "seed": 2,
+  "episodes": 180,
+  "eval_every": 30,
+  "eval_episodes": 10,
+  "first_success_episode": null,
+  "training_reward_auc": -1649708.625,
+  "final_training_reward": -8719.17556362036,
+  "best_eval": {
+    "episodes": 10,
+    "mean_reward": -8621.86680840146,
+    "success_rate": 0.0,
+    "crash_rate": 1.0,
+    "mean_steps_success": 0.0,
+    "best_completion_steps": null,
+    "first_success_episode": null
+  },
+  "experiment_dir": "results_improved_focus/qtable_shaped:full_seed2_20260406_123035"
+}

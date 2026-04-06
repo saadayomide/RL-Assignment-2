@@ -1,0 +1,21 @@
+{
+  "agent": "dqn",
+  "env_variant": "improved:full",
+  "seed": 2,
+  "episodes": 300,
+  "eval_every": 50,
+  "eval_episodes": 10,
+  "first_success_episode": null,
+  "training_reward_auc": -2706268.75,
+  "final_training_reward": -7506.061348409197,
+  "best_eval": {
+    "episodes": 10,
+    "mean_reward": -7475.6480243225205,
+    "success_rate": 0.0,
+    "crash_rate": 1.0,
+    "mean_steps_success": 0.0,
+    "best_completion_steps": null,
+    "first_success_episode": null
+  },
+  "experiment_dir": "results_submission/dqn_improved:full_seed2_20260406_124427"
+}

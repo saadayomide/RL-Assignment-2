@@ -42,7 +42,14 @@ def import_and_register_envs():
 
 def build_env(env_variant, render=False):
     import_and_register_envs()
-    env_id = "PyraceOriginal-v1" if env_variant == "original" else "Pyrace-v3"
+    if env_variant == "original":
+        env_id = "PyraceOriginal-v1"
+    elif env_variant == "shaped":
+        env_id = "PyraceShaped-v1"
+    elif env_variant == "improved":
+        env_id = "Pyrace-v4"
+    else:
+        raise ValueError(f"Unsupported env variant: {env_variant}")
     render_mode = "human" if render else None
     return gym.make(env_id, render_mode=render_mode)
 

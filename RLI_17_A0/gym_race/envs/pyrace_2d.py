@@ -19,6 +19,8 @@ check_point = (
 ASSET_DIR = Path(__file__).resolve().parents[2]
 TRACK_PATH = ASSET_DIR / "race_track_ie.png"
 CAR_PATH = ASSET_DIR / "car.png"
+MAX_RADAR_DISTANCE = 200.0
+MAX_SPEED = 10.0
 
 
 class Car:
@@ -41,6 +43,7 @@ class Car:
         self.cur_distance = 0
         self.check_flag = False
         self.four_points = []
+        self.last_action = 0
 
     def draw(self, screen):
         screen.blit(self.rotate_surface, self.pos)
@@ -69,12 +72,12 @@ class Car:
         x = int(self.center[0] + math.cos(math.radians(360 - (self.angle + degree))) * length)
         y = int(self.center[1] + math.sin(math.radians(360 - (self.angle + degree))) * length)
 
-        while self.pixel_at(x, y) != (255, 255, 255, 255) and length < 200:
+        while self.pixel_at(x, y) != (255, 255, 255, 255) and length < MAX_RADAR_DISTANCE:
             length += 1
             x = int(self.center[0] + math.cos(math.radians(360 - (self.angle + degree))) * length)
             y = int(self.center[1] + math.sin(math.radians(360 - (self.angle + degree))) * length)
 
-        dist = int(math.sqrt((x - self.center[0]) ** 2 + (y - self.center[1]) ** 2))
+        dist = float(math.sqrt((x - self.center[0]) ** 2 + (y - self.center[1]) ** 2))
         self.radars.append([(x, y), dist])
 
     def check_checkpoint(self):
@@ -90,13 +93,12 @@ class Car:
                 self.goal = True
             else:
                 self.goal = False
-
         self.cur_distance = dist
 
     def update(self):
         self.speed -= 0.5
-        if self.speed > 10:
-            self.speed = 10
+        if self.speed > MAX_SPEED:
+            self.speed = MAX_SPEED
         if self.speed < 1:
             self.speed = 1
 
@@ -130,7 +132,7 @@ class Car:
         self.four_points = [left_top, right_top, left_bottom, right_bottom]
 
     def get_speed_ratio(self):
-        return min(max(self.speed / 10.0, 0.0), 1.0)
+        return min(max(self.speed / MAX_SPEED, 0.0), 1.0)
 
     def rot_center(self, image, angle):
         orig_rect = image.get_rect()
@@ -141,7 +143,7 @@ class Car:
 
 
 class PyRace2D:
-    def __init__(self, is_render=True, mode=0):
+    def __init__(self, is_render=True, mode=0, action_mode="basic"):
         if not is_render and "SDL_VIDEODRIVER" not in os.environ:
             os.environ["SDL_VIDEODRIVER"] = "dummy"
 
@@ -153,10 +155,15 @@ class PyRace2D:
         self.is_render = is_render
         self.mode = mode
         self.game_speed = 0
+        self.action_mode = action_mode
         self.cars = []
         self.car = Car(CAR_PATH, self.map, [500, 650])
         self.cars.append(self.car)
         self._refresh_sensors()
+
+    @property
+    def action_count(self):
+        return 4 if self.action_mode == "improved" else 3
 
     def _refresh_sensors(self):
         self.car.radars.clear()
@@ -164,12 +171,15 @@ class PyRace2D:
             self.car.check_radar(degree)
 
     def action(self, action):
+        self.car.last_action = action
         if action == 0:
             self.car.speed += 2
         elif action == 1:
             self.car.angle += 5
         elif action == 2:
             self.car.angle -= 5
+        elif action == 3 and self.action_mode == "improved":
+            self.car.speed -= 3
 
         self.car.update()
         self.car.check_collision()
@@ -177,11 +187,11 @@ class PyRace2D:
         self._refresh_sensors()
 
     def evaluate(self):
-        reward = 0
+        reward = 0.0
         if not self.car.is_alive:
-            reward = -10000 + self.car.distance
+            reward = -10000.0 + self.car.distance
         elif self.car.goal:
-            reward = 10000
+            reward = 10000.0
         return reward
 
     def is_done(self):
@@ -191,11 +201,14 @@ class PyRace2D:
             return True
         return False
 
-    def observe(self):
-        ret = [0, 0, 0, 0, 0]
+    def observe(self, continuous=False):
+        ret = [0.0] * 5
         for i, radar in enumerate(self.car.radars):
-            ret[i] = int(radar[1] / 20)
+            ret[i] = radar[1] if continuous else int(radar[1] / 20)
         return ret
+
+    def normalized_radars(self):
+        return [min(r / MAX_RADAR_DISTANCE, 1.0) for r in self.observe(continuous=True)]
 
     def distance_to_next_checkpoint(self):
         return get_distance(check_point[self.car.current_check], self.car.center)
@@ -212,6 +225,10 @@ class PyRace2D:
     def progress_ratio(self):
         return self.car.current_check / float(len(check_point))
 
+    def track_risk(self):
+        radars = self.normalized_radars()
+        return 1.0 - max(min(radars[2], 1.0), 0.0)
+
     def snapshot(self):
         return {
             "dist": float(self.car.distance),
@@ -224,8 +241,12 @@ class PyRace2D:
             "distance_to_next_checkpoint": float(self.distance_to_next_checkpoint()),
             "heading_error": float(self.heading_error()),
             "radars": list(self.observe()),
+            "continuous_radars": list(self.observe(continuous=True)),
+            "normalized_radars": list(self.normalized_radars()),
             "center_x": float(self.car.center[0]),
             "center_y": float(self.car.center[1]),
+            "track_risk": float(self.track_risk()),
+            "last_action": int(self.car.last_action),
         }
 
     def view_(self, msgs=None):

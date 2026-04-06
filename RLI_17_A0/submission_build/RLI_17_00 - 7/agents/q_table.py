@@ -28,6 +28,8 @@ class QTableAgent:
             return [0, 1, 2, 3, 4], [11, 11, 11, 11, 11], [0, 0, 0, 0, 0], [10, 10, 10, 10, 10]
         if env_variant == "shaped":
             return [0, 1, 2, 3, 4, 5, 7], [11, 11, 11, 11, 11, 5, 9], [0, 0, 0, 0, 0, 0, -1], [1, 1, 1, 1, 1, 1, 1]
+        if env_variant == "improved":
+            return [0, 1, 2, 3, 4, 5, 7, 9], [8, 8, 8, 8, 8, 6, 11, 6], [0, 0, 0, 0, 0, 0, -1, 0], [1, 1, 1, 1, 1, 1, 1, 1]
         raise ValueError(f"Unsupported env variant: {env_variant}")
 
     def epsilon_at(self, episode, total_episodes):

@@ -28,3 +28,17 @@ register(
     max_episode_steps=2_000,
     kwargs={"variant": "shaped"},
 )
+
+register(
+    id='Pyrace-v4',
+    entry_point='gym_race.envs:RaceEnv',
+    max_episode_steps=2_000,
+    kwargs={"variant": "improved"},
+)
+
+register(
+    id='PyraceImproved-v1',
+    entry_point='gym_race.envs:RaceEnv',
+    max_episode_steps=2_000,
+    kwargs={"variant": "improved"},
+)

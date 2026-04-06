@@ -20,9 +20,10 @@ FILES_TO_INCLUDE = [
     "experiment_utils.py",
     "gym_race",
     "agents",
-    "results_final/aggregate",
-    "results_final/dqn_original_seed4_eval20/evaluation_summary.json",
-    "results_final/dqn_original_seed4_eval20/trajectory_first_episode.png",
+    "results_submission/aggregate",
+    "results_submission/dqn_shaped:radar_seed1_20260406_124045/checkpoints/best.pt",
+    "results_submission/dqn_shaped_radar_seed1_eval20/evaluation_summary.json",
+    "results_submission/dqn_shaped_radar_seed1_eval20/trajectory_first_episode.png",
 ]
 
 IGNORE_NAMES = {

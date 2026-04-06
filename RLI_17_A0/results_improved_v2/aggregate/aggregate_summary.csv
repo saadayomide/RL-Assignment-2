@@ -1,0 +1,2 @@
+agent,env_variant,seeds,mean_success_rate,std_success_rate,mean_reward,std_reward,mean_auc,mean_first_success
+dqn,improved:full,5,0.0,0.0,-7939.140400862152,367.51834091090376,-2714435.1,

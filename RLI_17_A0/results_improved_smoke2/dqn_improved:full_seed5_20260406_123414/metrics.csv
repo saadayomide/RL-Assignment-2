@@ -1,0 +1,7 @@
+episode,seed,agent,env_variant,reward,steps,success,crash,max_checkpoint,eval,epsilon,learning_rate,mean_reward,success_rate,crash_rate,mean_steps_success,best_completion_steps,first_success_episode,loss
+0,5,dqn,improved:full,-9425.620394115416,139,0,1,0,0,1.0,0.0005,,,,,,,
+0,5,dqn,improved:full,,,,,,1,,,-9964.74369624569,0.0,1.0,0.0,,,
+1,5,dqn,improved:full,-9948.113537053257,26,0,1,0,0,0.525,0.0005,,,,,,,
+1,5,dqn,improved:full,,,,,,1,,,-9964.74369624569,0.0,1.0,0.0,,,
+2,5,dqn,improved:full,-9960.99750611621,20,0,1,0,0,0.050000000000000044,0.0005,,,,,,,
+2,5,dqn,improved:full,,,,,,1,,,-9964.74369624569,0.0,1.0,0.0,,,

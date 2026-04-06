@@ -1,42 +1,58 @@
 # Submission Readiness (Assignment 17.00)
 
-This project is aligned with the assignment brief extracted from:
-`RLI_17_0A - ASSIGNMENT - Pit lane repairs.pdf`.
+This project is aligned with the assignment brief from:
+`RLI_17_0A - ASSIGNMENT - Pit lane repairs.pdf`
 
 ## Requirement Mapping
 
-1. Part 01: Convert QTable to vanilla DQN (60%)
-- Implemented in `Pyrace_RL_DQN.py`.
-- Uses NN + replay buffer.
-- Target network is optional (`--use-target-network`), disabled by default.
+### Part 01: Convert QTable to vanilla DQN
+- Implemented in `Pyrace_RL_DQN.py`
+- Uses a neural network plus replay buffer
+- Optional target network support is exposed without changing the vanilla baseline requirement
 
-2. Part 02: Discuss and test model improvements (40%)
-- State/reward/action engineering done in:
-  - `gym_race/envs/pyrace_2d.py`
-  - `gym_race/envs/race_env.py`
-- Enhanced environment registered as:
-  - `Pyrace-v3` (assignment suggestion compatible alias)
+### Part 02: Discuss and test improvements
+Implemented and evaluated in:
+- `gym_race/envs/pyrace_2d.py`
+- `gym_race/envs/race_env.py`
+- `train.py`
+- `run_experiments.py`
 
-3. Explanation and analysis artifacts
-- Report: `FINAL_REPORT.md`
-- Notebook summary: `Pyrace_Assignment_17_00.ipynb`
-- Aggregate experiment outputs:
-  - `results_final/aggregate/aggregate_summary.csv`
-  - `results_final/aggregate/per_run_summary.csv`
-  - `results_final/aggregate/training_reward.png`
-  - `results_final/aggregate/evaluation_success_rate.png`
-- Best policy verification:
-  - `results_final/dqn_original_seed4_eval20/evaluation_summary.json`
-  - `results_final/dqn_original_seed4_eval20/trajectory_first_episode.png`
+Improvements covered:
+- shaped reward design
+- compact vs engineered state design
+- continuous radar support
+- improved action space with `BRAKE`
 
-## Packaging Rule from Brief
+## Final Submission Result
+The final recommended model for submission is:
+- `DQN-Shaped-Radar`
 
-- Submit one zip per mini-group named exactly:
-  - `RLI_17_00 - mini-group number.zip`
+Supporting artifacts:
+- Aggregate table: `results_submission/aggregate/aggregate_summary.csv`
+- Per-run table: `results_submission/aggregate/per_run_summary.csv`
+- Reward plot: `results_submission/aggregate/training_reward.png`
+- Success-rate plot: `results_submission/aggregate/evaluation_success_rate.png`
+- Stable 20-episode evaluation:
+  - `results_submission/dqn_shaped_radar_seed1_eval20/evaluation_summary.json`
+  - `results_submission/dqn_shaped_radar_seed1_eval20/trajectory_first_episode.png`
+
+Verified result:
+- `20/20` successful laps
+- mean reward `14722.408`
+- mean completion time `568` steps
+
+## Environment IDs
+- `Pyrace-v1` / `PyraceOriginal-v1`: original environment
+- `PyraceShaped-v1` / `Pyrace-v3`: shaped environment
+- `PyraceImproved-v1` / `Pyrace-v4`: improved environment
+
+## Packaging Rule From Brief
+Submit one zip per mini-group named exactly:
+- `RLI_17_00 - mini-group number.zip`
 
 Use:
-`python prepare_submission.py --group-number <N>`
+- `python3 prepare_submission.py --group-number <N>`
 
 The script creates:
-- `submission_build/RLI_17_00 - mini-group number/` (staging folder)
-- `submission_build/RLI_17_00 - mini-group number.zip`
+- `submission_build/RLI_17_00 - <N>/`
+- `submission_build/RLI_17_00 - <N>.zip`

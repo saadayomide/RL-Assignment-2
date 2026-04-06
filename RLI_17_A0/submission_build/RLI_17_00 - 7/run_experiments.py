@@ -9,6 +9,7 @@ EXPERIMENTS = [
     {"agent": "dqn", "env": "shaped", "obs_mode": "full"},
     {"agent": "dqn", "env": "shaped", "obs_mode": "radar"},
     {"agent": "dqn", "env": "original", "obs_mode": "full"},
+    {"agent": "dqn", "env": "improved", "obs_mode": "full"},
 ]
 
 
